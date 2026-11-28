@@ -1,27 +1,29 @@
-# Team project: benchmarks and galaxy classification
+# Team project: theory, benchmarks, and galaxy morphology
 
-## Shared project scope
-Our team investigated equivariant neural networks through:
-1. **Handwritten-digit benchmarking:** controlled comparisons of ordinary and C4-equivariant CNNs, rotation augmentation/generalization, and orientation-sensitive 6/9 ambiguity.
-2. **Galaxy classification:** a teammate-led application of equivariant neural networks to astronomical images.
+**University of Amsterdam · ML Course 2026 · Yu Zhou, Jane Kukler, and Mark Volin**
 
-The two workstreams belong in the project introduction together. MNIST served as a controlled experimental setting for examining symmetry choices, while galaxy classification provided an astronomical application.
+The team combined representation-theoretic background, controlled MNIST experiments, and galaxy-morphology classification. The supplied [contribution summary](../reports/team_contributions_public.pdf) is dated 22 May 2026; the [15-page presentation](../reports/team_presentation.pdf) documents the project and reported results. The public contribution copy omits student identifiers.
 
-## Roles and collaboration
-**Yu Zhou — benchmark workstream:** implemented and analyzed the digit experiments, recorded learning curves/checkpoints, investigated restriction before the final convolutional block, and prepared technical/presentation materials. These contributions are supported by the [notebooks](../notebooks/) and [commit evidence](../CONTRIBUTIONS.md).
+## Team roles
+| Team member | Documented contribution |
+|---|---|
+| **Yu Zhou** | Read and summarized the first two chapters of Weiler & Cesa's paper and gave an internal presentation; trained ordinary/C4 CNNs under upright and rotated conditions, evaluated all four on both test conditions, adapted selected settings to Jane's C8 reference architecture, and studied 6/9 ambiguity using group restriction |
+| **Jane Kukler** | Worked through e2cnn tutorials and trained a C8 MNIST reference model; implemented/trained ordinary and equivariant CNNs on galaxy-morphology data under rotated/unrotated conditions; ran Ray Tune searches; produced confusion matrices, learning curves and epoch/test-accuracy plots; recorded meeting notes |
+| **Mark Volin** | Developed the project's theoretical exposition of group representations, Schur's lemma, SO(2) irreps, equivariant layers and kernel constraints, and the Clebsch-Gordan/Wigner-Eckart connection; performed NumPy intertwining checks; built the final interactive HTML presentation and its visualizations |
 
-**Teammate — galaxy workstream:** led implementation of the galaxy-classification application. This is credited as the teammate's work rather than presented as Yu Zhou's sole implementation.
+The table summarizes the supplied team document. Yu Zhou also describes contributing ideas in discussions of the galaxy application. That conceptual collaboration is distinguished from Jane's documented lead implementation and training role.
 
-**Shared discussion:** Yu Zhou also participated in conceptual discussions and contributed ideas for the galaxy-classification application. His role in that workstream is described as conceptual collaboration.
+Yu Zhou's technical/presentation files in the archive are his own supporting materials. The team's final interactive slideshow is credited to Mark; it is not presented as Yu Zhou's sole creation.
 
-This division of work follows Yu Zhou's description of the collaboration. The original benchmark notes separately credit Jane's steerable-network implementation; they do not by themselves identify the galaxy lead by name.
+## Galaxy-classification application
+The presentation (pages 10 and 13) compares ordinary CNNs and a C8-equivariant network on galaxy morphology, with and without rotation augmentation. It includes test-accuracy curves and a per-class confusion matrix. Page 14 documents Ray Tune with ASHA early stopping and a search over learning rate, weight decay, batch size and maximum frequency.
 
-## Implementation and evidence
-The current personal repository contains curated MNIST experiments and their original source archive. The inspected original e2cnn repository's default branch contains the benchmark files and a teammate's MNIST model notebook.
+The galaxy branch provides an astronomical image-analysis application alongside the controlled MNIST benchmarks. Detailed reported metrics and source limitations are in [GALAXY_RESULTS.md](GALAXY_RESULTS.md).
 
-The galaxy workstream and division of work are described from Yu Zhou's account of the collaboration. Its model-code link, exact teammate attribution and numerical results are not yet included here; the code and results currently linked in this portfolio document the MNIST workstream.
+## Available evidence
+- [MNIST code](../notebooks/) and [original commit evidence](../CONTRIBUTIONS.md).
+- [Team presentation PDF](../reports/team_presentation.pdf): source for the reported galaxy results.
+- [Contribution summary, public transcription](../reports/team_contributions_public.pdf): source for named team roles.
+- [Source-evidence notes](SOURCE_EVIDENCE.md): slide-page mapping and differences from notebook results.
 
-The MNIST results in [RESULTS.md](RESULTS.md) apply to the benchmark workstream only. The broader application is described as part of the team project, with the implementation lead and Yu Zhou's conceptual role stated separately.
-
-## Application-ready summary
-> Collaborative equivariant-neural-network project covering handwritten-digit benchmarks and galaxy classification. Yu Zhou led the controlled MNIST experiments and group-restriction analysis and contributed ideas to the teammate-led astronomical application.
+The galaxy training code, checkpoints and full training configuration have not been recovered. This portfolio presents that branch as a documented team experiment, not as a newly reproduced code release. Presentation charts support descriptions of the reported experiment; they do not replace an executable implementation.

@@ -1,15 +1,18 @@
 # Personal contribution — Yu Zhou
 
-Our team project combined handwritten-digit benchmarking with an equivariant-network application to galaxy classification. I led the MNIST experimental implementation and analysis and contributed to conceptual discussions of the galaxy application. My teammate led the galaxy-classification implementation. We used e2cnn and shared steerable-network work; this contribution summary does not claim authorship of that library or invention of equivariance/group restriction.
+Our team project combined handwritten-digit benchmarking with an equivariant-network application to galaxy classification. I led the MNIST experimental implementation and analysis and contributed to conceptual discussions of the galaxy application. Jane Kukler led the galaxy-classification implementation, and Mark Volin developed the theoretical exposition and final interactive presentation. We used e2cnn and shared steerable-network work; this contribution summary does not claim authorship of that library or invention of equivariance/group restriction.
 
 ## Collaboration and team roles
 
 | Workstream | Primary role | My contribution |
 |---|---|---|
 | Handwritten-digit benchmarks | Yu Zhou | Ordinary/C4 CNN experiment implementation, upright/rotated comparison, learning curves, group-restriction and 6/9 analysis, technical/presentation materials |
-| Galaxy classification | Teammate-led implementation | Participation in conceptual discussion and ideas for the application; not claimed as lead galaxy-model coding or training |
+| Galaxy classification | Jane Kukler | Participation in conceptual discussion and ideas for the application; not claimed as lead galaxy-model coding or training |
 
-The team-role description above incorporates Yu Zhou's clarification. The file/commit evidence below verifies the MNIST contributions. The galaxy model files and quantitative results have not yet been identified in the curated source; they are not inferred from the teammate's Galaxy10 dataset fork. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md).
+The [supplied team summary](reports/team_contributions_public.pdf) now documents named roles: Jane's C8 reference architecture, galaxy experiments, Ray Tune searches and plots; Mark's theory, NumPy Clebsch-Gordan checks and final interactive HTML slideshow; and my literature review/internal talk and MNIST work. My additional participation in galaxy ideas/discussion follows my clarification. The [slides](reports/team_presentation.pdf) provide reported galaxy results, while the galaxy model code remains unavailable. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md).
+
+## Literature review and team communication
+The contribution summary records my reading and summary of the first two chapters of arXiv:1911.08251v2 and an internal talk on its main results. My archived technical/report/presentation files support that work. The final interactive team slideshow is credited to Mark Volin, distinct from my own supporting slides.
 
 ## Detailed MNIST code contribution
 | Work | Code evidence |
@@ -52,6 +55,6 @@ The initial baseline explicitly discloses Claude-generated initial code based on
 
 
 ## Suggested application wording
-> Collaborated on an equivariant-neural-network project spanning handwritten-digit benchmarks and galaxy classification. Led the MNIST workstream, implementing ordinary/C4 CNN comparisons, learning-curve analysis, and a group-restriction study of 6/9 ambiguity. Also contributed ideas to the teammate-led galaxy-classification application.
+> Collaborated on an equivariant-neural-network project spanning handwritten-digit benchmarks and galaxy classification. Led the MNIST workstream, implementing ordinary/C4 CNN comparisons, learning-curve analysis, and a group-restriction study of 6/9 ambiguity. Also contributed ideas to Jane Kukler's galaxy-classification application.
 
 See [RESULTS.md](docs/RESULTS.md) for version-specific evidence and [AUDIT.md](docs/AUDIT.md) for documentation checks.

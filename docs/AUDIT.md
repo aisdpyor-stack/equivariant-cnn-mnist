@@ -12,3 +12,6 @@ Corrections:
 - Retained AI assistance/team credit and the earlier missing-history-guard curation note.
 
 Verification: source inspection and Python AST parsing. Training, environment compatibility, numerical reproduction and scanned report-page content were not revalidated.
+
+## Supplied team materials
+The subsequently supplied contribution summary and 15-slide PDF were read/rendered and reviewed. Team roles now name Jane Kukler and Mark Volin and include Yu Zhou's literature-review/internal-talk contribution. Galaxy metrics are sourced to slides rather than treated as independently inspected model outputs. Public source copies omit student identifiers; the original contribution PDF is not republished. See [SOURCE_EVIDENCE.md](SOURCE_EVIDENCE.md).

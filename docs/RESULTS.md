@@ -42,3 +42,6 @@ Version (1) records different single-run values (for example 46.11%, 96.72% and 
 
 ## Structural control limits
 The steerable model uses a MaskModule whereas the baseline does not. A regular field carries N orientation channels, so nominal multiplicity is not scalar-channel budget. Parameter counts and pooling also differ. This is a practical architecture/augmentation comparison, not a single-factor causal test or new network theory.
+
+## Galaxy results have a different source
+The supplied presentation documents Jane Kukler's galaxy-morphology experiments, including augmentation comparisons and tuning. See [GALAXY_RESULTS.md](GALAXY_RESULTS.md) for the slide-reported test/validation metrics and [SOURCE_EVIDENCE.md](SOURCE_EVIDENCE.md) for page references. The presentation's MNIST snapshot is kept separate from this page's version-(2) notebook results.

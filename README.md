@@ -3,11 +3,12 @@
 
 Our team studied equivariant neural networks through two complementary workstreams: controlled handwritten-digit benchmarks and an application to galaxy classification from astronomical images.
 
-**Team roles:** I led the MNIST benchmarking and orientation-ambiguity experiments. My teammate led the galaxy-classification implementation, and I also contributed to conceptual discussions for that application. The curated code in this repository documents my MNIST work; the broader team scope and division of work are described in [TEAM_PROJECT.md](docs/TEAM_PROJECT.md).
+**Team roles:** I led the MNIST benchmarking and orientation-ambiguity experiments. Jane Kukler led the galaxy-classification implementation, and I also contributed to conceptual discussions for that application. The curated code in this repository documents my MNIST work; the broader team scope and division of work are described in [TEAM_PROJECT.md](docs/TEAM_PROJECT.md). Mark Volin contributed the theoretical exposition, NumPy representation checks and final interactive presentation.
 
 This is my portfolio fork of [ajanekukler-droid/e2cnn](https://github.com/ajanekukler-droid/e2cnn), which is based on [QUVA-Lab/e2cnn](https://github.com/QUVA-Lab/e2cnn). My work is the experimental contribution described below; the e2cnn library and its underlying theory were developed by the upstream authors.
 
 ## Start here
+- [Team slides](reports/team_presentation.pdf) · [Named team contributions](reports/team_contributions_public.pdf) · [Documented galaxy results](docs/GALAXY_RESULTS.md).
 - [Team project and galaxy-classification workstream](docs/TEAM_PROJECT.md): project scope, collaboration, and contribution boundaries.
 - [Main experiment notebook](notebooks/mnist_equivariance.ipynb): CNN/C4 comparisons and the 6/9 restriction experiment.
 - [Initial CNN baseline](notebooks/cnn_baseline.ipynb).
@@ -16,11 +17,12 @@ This is my portfolio fork of [ajanekukler-droid/e2cnn](https://github.com/ajanek
 - [Technical report](archive/source/ML4PA_project_files2027_YUZHOU/Technical_Section.pdf) · [Presentation](archive/source/ML4PA_project_files2027_YUZHOU/Technical_Section.pptx).
 
 ## Research questions
-The team investigated how symmetry-aware models can support image classification, using MNIST to examine rotation generalization and orientation-sensitive labels, alongside a galaxy-classification application led by my teammate.
+The team investigated how symmetry-aware models can support image classification, using MNIST to examine rotation generalization and orientation-sensitive labels, alongside a galaxy-morphology classification application led by Jane Kukler.
 
 In my benchmark work, I compared ordinary CNNs and C4-equivariant steerable CNNs under upright/rotation-augmented training, then investigated group restriction for 6/9 ambiguity. The galaxy workstream extended the team's project to astronomical images; my role there was conceptual discussion rather than lead implementation.
 
 ## My contribution
+- Read and summarized the first two chapters of Weiler & Cesa's paper and gave an internal team presentation, as recorded in the contribution summary.
 - Led the handwritten-digit benchmarking workstream and contributed ideas in team discussions about the galaxy-classification application.
 - Developed and evaluated an ordinary CNN baseline, with disclosed AI assistance.
 - Aligned aspects of the baseline architecture and training settings with the team's steerable CNN implementation.
@@ -30,6 +32,9 @@ In my benchmark work, I compared ordinary CNNs and C4-equivariant steerable CNNs
 - Prepared paper-reading notes, a technical report, and presentation materials.
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for file-level evidence, shared ownership, and AI assistance disclosure.
+
+## Team galaxy-classification results
+The [team slides](reports/team_presentation.pdf), pages 10 and 13, report **80.73% best test accuracy** for the equivariant model without rotation augmentation, compared with **77.13%** for the augmented ordinary CNN. Jane led these experiments and Ray Tune/ASHA tuning; Mark produced the final presentation. These are slide-reported results, with the source code/checkpoints currently unavailable. See [the full comparison and limitations](docs/GALAXY_RESULTS.md).
 
 ## Recorded MNIST results
 Values below come from saved outputs in the [original notebook at the source revision](https://github.com/ajanekukler-droid/e2cnn/blob/52aee2880e1a46ec216e53df9ed5b735ba98dbd9/ML4PA_project_files2027_YUZHOU/ENN_baseline_adapted_and_69problem%20%282%29.ipynb). They have not been independently rerun for this portfolio.
@@ -50,7 +55,8 @@ These are exploratory single-run results. Parameter counts, field/channel interp
 ## Repository layout
 ```text
 notebooks/        Curated entry points; new execution outputs cleared
-docs/             Results, reproduction notes, and portfolio changes
+docs/             Team roles, source evidence, results, and reproduction notes
+reports/          Team presentation and contribution summary
 archive/source/   Unmodified source snapshot, including reports and upstream code
 CONTRIBUTIONS.md  Personal contribution and original commit links
 LICENSE           Preserved upstream BSD Clear license
