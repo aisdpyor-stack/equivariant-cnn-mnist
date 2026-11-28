@@ -1,7 +1,9 @@
-torch>=1.1
+torch
+torchvision
+e2cnn
 numpy
-scipy
-sympy
-pymanopt
-autograd
-
+pandas
+Pillow
+matplotlib
+tqdm
+jupyterlab

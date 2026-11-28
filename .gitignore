@@ -1,5 +1,6 @@
-
-
-.idea
-
-e2cnn-docs
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+notebooks/data/
+notebooks/models/
+*.pyc
