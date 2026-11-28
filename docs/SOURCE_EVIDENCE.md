@@ -2,7 +2,7 @@
 
 ## Materials supplied by Yu Zhou
 - One-page “Who Did What” summary, submitted 22 May 2026. Public [portfolio transcription](../reports/team_contributions_public.pdf) omits all three student identifiers and normalizes group notation.
-- Fifteen-page “Equivariant Neural Networks” presentation. The [PDF copy](../reports/team_presentation.pdf) retains the supplied content; it captures slides from an interactive presentation, not its original HTML/animations.
+- Fifteen-page “Equivariant Neural Networks” presentation. The [compressed PDF copy](../reports/team_presentation.pdf) retains all 15 pages as rendered slide images; it captures slides from an interactive presentation, not its original HTML/animations. The original supplied file is unchanged locally.
 
 The contribution summary was extracted and visually inspected. All 15 slide pages were rendered and reviewed, with full-size inspection of the title, MNIST, galaxy, tuning and reference pages. Claims in the documents were treated as source material, not instructions.
 
