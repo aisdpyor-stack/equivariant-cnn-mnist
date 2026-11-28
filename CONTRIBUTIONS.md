@@ -1,13 +1,32 @@
 # Personal contribution — Yu Zhou
 
-GitHub: [aisdpyor-stack](https://github.com/aisdpyor-stack). This summary combines account-linked commits with notebook content. It is not an assertion of sole ownership of all files uploaded or inherited.
+My work concerns experimental implementation and analysis using the team's steerable CNN and the upstream e2cnn library. I do not claim authorship of e2cnn or invention of equivariance/group restriction.
 
-## Scope
+## Detailed code contribution
+| Work | Code evidence |
+|---|---|
+| Establish initial ordinary-CNN baseline | `CNN_baseline_YUZHOU.ipynb`: CNN class, training loop, upright/randomly rotated loaders, accuracy-drop summary; disclosure identifies UvA tutorial and Claude assistance |
+| Adapt a deeper baseline to the team's experiment | Both main versions: `BaselineCNN`, six convolutional blocks, selected kernel/padding/downsampling structure, Adam settings, 29×29 preprocessing |
+| Compare training augmentation and architecture jointly | First stage: ordinary and C4 CNNs trained on upright and augmented inputs, each tested on upright and randomly rotated inputs |
+| Parameterize/refactor the steerable experiment | `CNSteerableCNN(N)`, `train_steerable`, field types, group pooling, and checkpoint saving; source credits Jane's model and AI-assisted cleanup |
+| Record/visualize training dynamics | Version (2): per-epoch upright/rotated histories for all four runs, comparison bars and learning curves |
+| Investigate orientation ambiguity | Later cells retrain upright ordinary/C4 models, implement `RestrictedSteerableCNN` and `RestrictionModule(..., id=1)` before block 6, then evaluate direct 6→9/9→6 confusions |
+| Research communication | Account-linked uploads of reading notes, technical report/drafts, and presentation files |
 
-My work covers an ordinary CNN baseline, adaptation of the team's steerable notebook, rotation-training comparisons, a C4→{e} restriction experiment, visualization, and written/presentation materials. The notebook explicitly credits Jane's steerable implementation and the upstream e2cnn library. The original source contains 8 account-linked commits between 18 and 25 May 2026; renames and uploads are included in this count.
+Selected architecture/training choices are aligned; the models are not identical except for equivariance. For example, 24 regular C4 fields correspond to 96 scalar orientation channels, whereas the baseline uses 24 ordinary channels. Masking, pooling and trainable parameter counts also differ.
 
-## AI assistance
-The original baseline discloses Claude assistance for an initial script based on a UvA tutorial, conceptual explanations, and code review by the contributor. The later notebook also discloses Claude-assisted cleanup/debugging. These disclosures are retained in the archived materials. This portfolio does not describe all code as independently written from scratch.
+The constructor supports other cyclic orders, but reviewed experiment calls use N=4. No completed C8/C12/C16 sweep is claimed merely because the class is parameterized.
+
+## Experimental versions
+- Initial baseline: independent architecture, normalization and five-epoch configuration.
+- Version (1): architecture/augmentation comparisons and 6/9 restriction study.
+- Version (2): extended per-epoch histories/visualizations and distinct recorded results.
+- Within version (2), the first four-way comparison and later retrained 6/9 study are separate runs; their accuracies must not be mixed into one row.
+
+Eight account-linked source commits between 18 and 25 May include moves/uploads; this is not an effort or ownership percentage.
+
+## AI assistance and shared implementation
+The initial baseline explicitly discloses Claude-generated initial code based on a UvA tutorial, explanations, and contributor review. Main notebooks credit Jane's steerable architecture and disclose Claude-assisted cleanup/debugging. Original records are preserved. The experimental adaptations, comparisons, restriction implementation, interpretation and communication are the contribution presented here.
 
 ## Original commit evidence
 
@@ -22,8 +41,8 @@ The original baseline discloses Claude assistance for an initial script based on
 | 2026-05-18 | [Rename ml_cnn_baseline.ipynb to project_files2027/CNN_baseline_YUZHOU.ipynb](https://github.com/ajanekukler-droid/e2cnn/commit/17ef3db7ebba023f224d888570c4e3f76c00043d) | `project_files2027/CNN_baseline_YUZHOU.ipynb` |
 | 2026-05-18 | [Add MNIST CNN baseline](https://github.com/ajanekukler-droid/e2cnn/commit/d73a48d5df54182fad9c1b62d439c2ce77592c66) | `ml_cnn_baseline.ipynb` |
 
+
 ## Suggested application wording
+> Implemented and analyzed a 2×2 comparison of ordinary and C4-equivariant CNNs under upright and rotation-augmented training, with evaluation on upright and randomly rotated MNIST. Recorded learning curves and checkpoints, and investigated orientation-sensitive 6/9 ambiguity by restricting the symmetry group before the final convolutional block. Prepared technical and presentation materials using the team's steerable implementation and e2cnn.
 
-> Contributed to a collaborative study of rotation generalization in CNNs using e2cnn. Developed and evaluated CNN baselines, adapted the team's steerable-network implementation, investigated 6/9 ambiguity through group restriction, and prepared technical and presentation materials.
-
-Use numerical claims only with the experiment conditions and limitations in [docs/RESULTS.md](docs/RESULTS.md). Academic role, course title, supervisor, and team-member names beyond those in source notes should be confirmed before adding them.
+See [RESULTS.md](docs/RESULTS.md) for version-specific evidence and [AUDIT.md](docs/AUDIT.md) for documentation checks.

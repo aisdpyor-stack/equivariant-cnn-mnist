@@ -3,8 +3,19 @@
 ## Evidence
 Source: `ML4PA_project_files2027_YUZHOU/ENN_baseline_adapted_and_69problem (2).ipynb` at source commit `52aee2880e1a46ec216e53df9ed5b735ba98dbd9`, preserved in [archive/source](../archive/source/ML4PA_project_files2027_YUZHOU).
 
-## Rotation experiment
-The final training outputs report 46.68% rotated-test accuracy for upright-trained CNN, 96.83% for rotation-augmented CNN, and 97.60% for rotation-augmented C4 CNN. These are the printed final training evaluations, not values reconstructed from a separate comparison plot. RandomRotation resamples angles on each evaluation, so later evaluations may differ.
+## Four-way architecture/augmentation experiment
+Final printed evaluations from the first stage of version (2):
+
+| Model / training condition | Upright test accuracy | Rotated test accuracy |
+|---|---:|---:|
+| CNN / upright training | 99.35% | 46.68% |
+| C4 steerable CNN / upright training | 97.59% | 86.51% |
+| CNN / rotation augmentation | 96.53% | 96.83% |
+| C4 steerable CNN / rotation augmentation | 94.22% | 97.60% |
+
+The code logs per-epoch results, draws comparison bars/learning curves, and saves ordinary/rotated CNN and augmented C4 checkpoints. These are training-run evaluations, not values reconstructed from a plot image. RandomRotation resamples test angles, so later plot evaluations may differ. The later 6/9 stage retrains models separately.
+
+The constructor supports other cyclic orders, but reviewed runs invoke N=4. No completed sweep over other orders is inferred.
 
 ## Orientation ambiguity
 A separate part of the notebook retrains upright models and reports:
@@ -25,3 +36,9 @@ The restricted model also reports 45.59% on randomly rotated test inputs. The ex
 - Test accuracy was inspected during training; a separate validation set would improve future model selection.
 - The 6/9 metric only counts 6→9 and 9→6; other mistakes are excluded.
 - The historical per-epoch plotting cell used a zero-filled fallback for missing histories. The curated notebook now raises an explicit error instead of plotting invented zero values.
+
+## Version distinction
+Version (1) records different single-run values (for example 46.11%, 96.72% and 97.58% in its rotated-test comparison, and 92/1,967 = 4.68% direct 6/9 errors in its later C4 run). The main README consistently uses version (2), including 100/1,967 = 5.08%. Initial-baseline and version (1) values are not interchangeable with version (2).
+
+## Structural control limits
+The steerable model uses a MaskModule whereas the baseline does not. A regular field carries N orientation channels, so nominal multiplicity is not scalar-channel budget. Parameter counts and pooling also differ. This is a practical architecture/augmentation comparison, not a single-factor causal test or new network theory.

@@ -18,8 +18,9 @@ When does a rotation-aware inductive bias improve generalization, and when does 
 ## My contribution
 - Developed and evaluated an ordinary CNN baseline, with disclosed AI assistance.
 - Aligned aspects of the baseline architecture and training settings with the team's steerable CNN implementation.
-- Adapted and refactored the team's equivariant notebook, compared upright/rotation-augmented training, and visualized results.
-- Implemented and evaluated a C4-to-trivial-group restriction experiment for 6/9 ambiguity.
+- Adapted/refactored the team's steerable implementation and evaluated a 2×2 experiment: ordinary versus C4 CNN, each trained on upright versus rotation-augmented data, tested on both conditions.
+- Extended the later notebook with per-epoch accuracy histories and cross-model bar/learning-curve plots, and saved model checkpoints.
+- Implemented and evaluated C4-to-trivial-group restriction before the last convolutional block, with a separate upright-trained comparison and direct 6↔9 error analysis.
 - Prepared paper-reading notes, a technical report, and presentation materials.
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for file-level evidence, shared ownership, and AI assistance disclosure.
@@ -27,15 +28,18 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for file-level evidence, shared ownersh
 ## Recorded results
 Values below come from saved outputs in the [original notebook at the source revision](https://github.com/ajanekukler-droid/e2cnn/blob/52aee2880e1a46ec216e53df9ed5b735ba98dbd9/ML4PA_project_files2027_YUZHOU/ENN_baseline_adapted_and_69problem%20%282%29.ipynb). They have not been independently rerun for this portfolio.
 
-| Model / training condition | Rotated test accuracy |
-|---|---:|
-| CNN / upright training | 46.68% |
-| CNN / rotation augmentation | 96.83% |
-| C4 steerable CNN / rotation augmentation | 97.60% |
+| Model / training condition | Upright test accuracy | Rotated test accuracy |
+|---|---:|---:|
+| CNN / upright training | 99.35% | 46.68% |
+| C4 steerable CNN / upright training | 97.59% | 86.51% |
+| CNN / rotation augmentation | 96.53% | 96.83% |
+| C4 steerable CNN / rotation augmentation | 94.22% | 97.60% |
+
+These are final per-training-run printed evaluations from the first comparison stage, not the later independently retrained 6/9 models. Random test rotations are resampled; a later comparison plot may therefore contain different rotated-test values.
 
 In a separate upright-trained comparison, direct 6↔9 errors were **100/1,967 (5.08%)** for the C4 model and **0/1,967** for both the standard CNN and restricted C4→{e} model. Zero observed pairwise errors is not zero overall classification error or a general guarantee.
 
-These are exploratory single-run results. Parameter counts, field/channel interpretation, pooling, and randomly sampled test rotations differ, so the comparison is not a parameter-matched causal isolation of equivariance. See [limitations](docs/RESULTS.md).
+These are exploratory single-run results. Parameter counts, field/channel interpretation, input masking, pooling, and randomly sampled test rotations differ, so the comparison is not a parameter-matched causal isolation of equivariance. See [limitations](docs/RESULTS.md).
 
 ## Repository layout
 ```text
