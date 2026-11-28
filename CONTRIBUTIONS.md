@@ -1,8 +1,17 @@
 # Personal contribution — Yu Zhou
 
-My work concerns experimental implementation and analysis using the team's steerable CNN and the upstream e2cnn library. I do not claim authorship of e2cnn or invention of equivariance/group restriction.
+Our team project combined handwritten-digit benchmarking with an equivariant-network application to galaxy classification. I led the MNIST experimental implementation and analysis and contributed to conceptual discussions of the galaxy application. My teammate led the galaxy-classification implementation. We used e2cnn and shared steerable-network work; this contribution summary does not claim authorship of that library or invention of equivariance/group restriction.
 
-## Detailed code contribution
+## Collaboration and team roles
+
+| Workstream | Primary role | My contribution |
+|---|---|---|
+| Handwritten-digit benchmarks | Yu Zhou | Ordinary/C4 CNN experiment implementation, upright/rotated comparison, learning curves, group-restriction and 6/9 analysis, technical/presentation materials |
+| Galaxy classification | Teammate-led implementation | Participation in conceptual discussion and ideas for the application; not claimed as lead galaxy-model coding or training |
+
+The team-role description above incorporates Yu Zhou's clarification. The file/commit evidence below verifies the MNIST contributions. The galaxy model files and quantitative results have not yet been identified in the curated source; they are not inferred from the teammate's Galaxy10 dataset fork. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md).
+
+## Detailed MNIST code contribution
 | Work | Code evidence |
 |---|---|
 | Establish initial ordinary-CNN baseline | `CNN_baseline_YUZHOU.ipynb`: CNN class, training loop, upright/randomly rotated loaders, accuracy-drop summary; disclosure identifies UvA tutorial and Claude assistance |
@@ -43,6 +52,6 @@ The initial baseline explicitly discloses Claude-generated initial code based on
 
 
 ## Suggested application wording
-> Implemented and analyzed a 2×2 comparison of ordinary and C4-equivariant CNNs under upright and rotation-augmented training, with evaluation on upright and randomly rotated MNIST. Recorded learning curves and checkpoints, and investigated orientation-sensitive 6/9 ambiguity by restricting the symmetry group before the final convolutional block. Prepared technical and presentation materials using the team's steerable implementation and e2cnn.
+> Collaborated on an equivariant-neural-network project spanning handwritten-digit benchmarks and galaxy classification. Led the MNIST workstream, implementing ordinary/C4 CNN comparisons, learning-curve analysis, and a group-restriction study of 6/9 ambiguity. Also contributed ideas to the teammate-led galaxy-classification application.
 
 See [RESULTS.md](docs/RESULTS.md) for version-specific evidence and [AUDIT.md](docs/AUDIT.md) for documentation checks.
