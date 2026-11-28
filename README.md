@@ -1,9 +1,9 @@
-# Equivariant Neural Networks: MNIST Benchmarks and Galaxy Classification
+# Equivariant Neural Networks: Symmetry, Generalization, and Group Restriction
 **University of Amsterdam · May 2026 · Yu Zhou**
 
-Our team studied equivariant neural networks across two complementary tracks: controlled handwritten-digit benchmarks on MNIST and an application to galaxy-morphology classification.
+Our team studied E(2)-equivariant steerable convolutional networks from representation-theoretic foundations through controlled benchmarks and an application to galaxy-morphology classification.
 
-**Team roles:** I led the MNIST benchmarking and orientation-ambiguity experiments. Jane Kukler led the galaxy-classification implementation (with my participation in conceptual discussions), and Mark Volin developed the theoretical exposition, NumPy representation checks, and final interactive presentation. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md) for the full team overview.
+**Team roles:** I led the group's literature review and internal seminar on Weiler & Cesa (2019), designed and ran the controlled 2×2 equivariance benchmarks and `C4 → {e}` group-restriction (symmetry-breaking) experiments, wrote the technical report, and contributed to conceptual discussions on the galaxy-morphology track. Jane Kukler led the galaxy-morphology experiments and Ray Tune hyperparameter tuning, and Mark Volin developed the theoretical presentation slides, NumPy intertwining checks, and final interactive slideshow. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md) and [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 
 This repository is a personal fork of [ajanekukler-droid/e2cnn](https://github.com/ajanekukler-droid/e2cnn), built on [QUVA-Lab/e2cnn](https://github.com/QUVA-Lab/e2cnn).
 
@@ -17,18 +17,15 @@ This repository is a personal fork of [ajanekukler-droid/e2cnn](https://github.c
 - [Technical report](archive/source/ML4PA_project_files2027_YUZHOU/Technical_Section.pdf) · [Presentation](archive/source/ML4PA_project_files2027_YUZHOU/Technical_Section.pptx)
 
 ## Research questions
-We explored how symmetry-aware models help with image classification—using MNIST to examine rotation generalization and orientation-sensitive digits (`6` vs. `9`), alongside Jane Kukler's galaxy-morphology experiments on astronomical images.
+We investigated how E(2)-equivariant architectures improve rotation generalization while exposing the trade-off between global group invariance and orientation-sensitive labels (`6` vs. `9`), alongside Jane Kukler's extension of the framework to galaxy-morphology classification.
 
-In my MNIST work, I compared ordinary CNNs and C4-equivariant steerable CNNs under upright and rotation-augmented training, then applied group restriction to handle 6/9 orientation ambiguity.
+Specifically, I examined (1) how built-in C4 equivariance compares with rotation data augmentation across upright and rotated test regimes, and (2) how partial group restriction (`C4 → {e}`) before the final convolutional block preserves rotation-aware features while resolving 6↔9 orientation ambiguity.
 
 ## My contribution
-- Read and summarized the first two chapters of Weiler & Cesa (2019) and gave an internal team presentation.
-- Led the MNIST benchmarking track and participated in conceptual discussions on the galaxy-classification application.
-- Built an ordinary CNN baseline and aligned its architecture and training settings with the team's steerable CNN setup.
-- Refactored the steerable CNN experiment and ran a 2×2 comparison: ordinary vs. C4 CNN, trained on upright vs. rotation-augmented data and tested on both.
-- Added per-epoch accuracy tracking, comparison plots, and model checkpoints.
-- Implemented and evaluated C4-to-trivial-group (`C4 → {e}`) restriction before the last convolutional block, along with a direct 6↔9 confusion analysis.
-- Wrote paper-reading notes, a technical report, and supporting slides.
+- **Theoretical foundation & seminar:** Studied Chapters 1–2 of Weiler & Cesa ([arXiv:1911.08251](https://arxiv.org/abs/1911.08251)), authored reading notes on E(2) steerable representations, and delivered the internal seminar introducing the mathematical framework to the team.
+- **Controlled 2×2 equivariance study:** Built an aligned ordinary CNN baseline and refactored the C4 steerable CNN experiment to evaluate all four combinations of architecture (CNN vs. C4 steerable CNN) and training regime (upright vs. rotation-augmented) on both upright and rotated test sets, tracking per-epoch learning curves and saving checkpoints.
+- **Symmetry-breaking (`C4 → {e}`) analysis:** Implemented `RestrictedSteerableCNN` using `RestrictionModule` before the final convolutional block and quantified direct `6↔9` confusions across standard, C4-equivariant, and restricted models.
+- **Technical communication & collaboration:** Authored the technical report and supporting presentation slides, and contributed to conceptual discussions on the galaxy-classification application.
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for detailed file and commit links.
 
