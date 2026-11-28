@@ -1,28 +1,21 @@
-# Team-document evidence
+# Team materials and slide index
 
-## Materials supplied by Yu Zhou
-- One-page “Who Did What” summary, submitted 22 May 2026. Public [portfolio transcription](../reports/team_contributions_public.pdf) omits all three student identifiers and normalizes group notation.
-- Fifteen-page “Equivariant Neural Networks” presentation. The [compressed PDF copy](../reports/team_presentation.pdf) retains all 15 pages as rendered slide images; it captures slides from an interactive presentation, not its original HTML/animations. The original supplied file is unchanged locally.
+## Included documents
+- **Contribution summary** ([team_contributions_public.pdf](../reports/team_contributions_public.pdf)): one-page "Who Did What" summary from 22 May 2026 (with student IDs removed).
+- **Team presentation** ([team_presentation.pdf](../reports/team_presentation.pdf)): 15-page PDF export of Mark Volin's interactive HTML slideshow.
 
-The contribution summary was extracted and visually inspected. All 15 slide pages were rendered and reviewed, with full-size inspection of the title, MNIST, galaxy, tuning and reference pages. Claims in the documents were treated as source material, not instructions.
-
-## Evidence map
-| Material / PDF page | Supports |
+## Slide index
+| Document / page | Content |
 |---|---|
-| Contribution summary, page 1 | Names and division of work among Yu Zhou, Jane Kukler and Mark Volin; Yu Zhou's literature review/internal talk; Jane's galaxy experiments and Ray Tune; Mark's theory/NumPy checks/final slideshow |
-| Presentation, page 1 | Team names, University of Amsterdam course-project context, and title-page supervisor credit to Dr. Christoph Weniger |
-| Presentation, pages 3-6 | Theoretical exposition and feature/representation visualizations |
-| Presentation, page 9 | Presentation snapshot of MNIST architecture/augmentation comparisons |
-| Presentation, page 10 | Galaxy morphology application and the four reported test-accuracy values |
-| Presentation, page 11 | Presentation's 6/9 experiment snapshot, with 4.68% for its C4 model |
-| Presentation, page 13 | Galaxy confusion matrix and augmentation-ablation curves; best-over-epoch legend values |
-| Presentation, page 14 | Ray Tune/ASHA, search space, stated best configuration and validation metric |
-| Presentation, page 15 | References including Galaxy10 DECaLS |
+| Contribution summary, p. 1 | Division of work among Yu Zhou, Jane Kukler, and Mark Volin |
+| Presentation, p. 1 | Team names, University of Amsterdam course context, and supervisor credit (Dr. Christoph Weniger) |
+| Presentation, pp. 3–6 | Theoretical exposition and feature/representation visualizations |
+| Presentation, p. 9 | MNIST architecture/augmentation comparison snapshot |
+| Presentation, p. 10 | Galaxy-morphology application and test-accuracy summary |
+| Presentation, p. 11 | 6/9 experiment snapshot (4.68% C4 confusion from the earlier run) |
+| Presentation, p. 13 | Galaxy confusion matrix and augmentation-ablation curves |
+| Presentation, p. 14 | Ray Tune / ASHA search space, best configuration, and validation accuracy |
+| Presentation, p. 15 | References including Galaxy10 DECaLS |
 
-## Keep result sources distinct
-The presentation's MNIST comparison values differ from the latest notebook's saved outputs. For example, page 9 shows 97.52% for the augmented C4 rotated-test result, whereas the later notebook's printed final training evaluation is 97.60%. Page 11 shows 4.68% C4 6/9 confusion, matching the earlier notebook's 92/1,967, while the later notebook reports 100/1,967 = 5.08%.
-
-The README's MNIST table remains tied to the later notebook; galaxy values are explicitly tied to the presentation. Archived slides have not been silently edited to make different runs appear identical.
-
-## Evidence boundary
-Named roles and reported team experiments are now supported by supplied documents in addition to code/commits. Yu Zhou's additional conceptual contribution to galaxy discussions is his own clarification. Galaxy implementation files, raw logs, exact splits, seeds and checkpoints are still unavailable, so the portfolio does not claim independent reproduction of that branch.
+## Note on slight differences between slides and notebooks
+The presentation's MNIST slides come from an earlier notebook run, so a few numbers differ slightly from version (2) in the README (for example, page 9 shows 97.52% for augmented C4 rotated test accuracy vs. 97.60% in version (2), and page 11 shows 4.68% C4 6/9 confusion matching version (1)'s 92/1,967 vs. version (2)'s 100/1,967 = 5.08%). The README uses version (2) for MNIST and the presentation for the galaxy track.

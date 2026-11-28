@@ -1,48 +1,43 @@
 # Personal contribution — Yu Zhou
 
-Our team project combined handwritten-digit benchmarking with an equivariant-network application to galaxy classification. I led the MNIST experimental implementation and analysis and contributed to conceptual discussions of the galaxy application. Jane Kukler led the galaxy-classification implementation, and Mark Volin developed the theoretical exposition and final interactive presentation. We used e2cnn and shared steerable-network work; this contribution summary does not claim authorship of that library or invention of equivariance/group restriction.
+Our team project combined handwritten-digit benchmarking with an equivariant-network application to galaxy classification. I led the MNIST experimental implementation and analysis and took part in conceptual discussions on the galaxy application. Jane Kukler led the galaxy-classification implementation, and Mark Volin developed the theoretical exposition and final interactive presentation.
 
-## Collaboration and team roles
+## Team roles
 
-| Workstream | Primary role | My contribution |
+| Workstream | Lead | My contribution |
 |---|---|---|
-| Handwritten-digit benchmarks | Yu Zhou | Ordinary/C4 CNN experiment implementation, upright/rotated comparison, learning curves, group-restriction and 6/9 analysis, technical/presentation materials |
-| Galaxy classification | Jane Kukler | Participation in conceptual discussion and ideas for the application; not claimed as lead galaxy-model coding or training |
+| Handwritten-digit benchmarks | Yu Zhou | Ordinary/C4 CNN implementation, upright/rotated comparison, learning curves, group-restriction and 6/9 analysis, technical report and slides |
+| Galaxy classification | Jane Kukler | Conceptual discussions and ideas for the application |
 
-The [supplied team summary](reports/team_contributions_public.pdf) now documents named roles: Jane's C8 reference architecture, galaxy experiments, Ray Tune searches and plots; Mark's theory, NumPy Clebsch-Gordan checks and final interactive HTML slideshow; and my literature review/internal talk and MNIST work. My additional participation in galaxy ideas/discussion follows my clarification. The [slides](reports/team_presentation.pdf) provide reported galaxy results, while the galaxy model code remains unavailable. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md).
+The [team contribution summary](reports/team_contributions_public.pdf) outlines everyone's roles: Jane's C8 reference architecture, galaxy experiments, Ray Tune searches, and plots; Mark's theory, NumPy Clebsch-Gordan checks, and final interactive HTML slideshow; and my literature review, internal talk, and MNIST experiments. The [slides](reports/team_presentation.pdf) report the galaxy results, while the galaxy training code itself is not in this repository. See [TEAM_PROJECT.md](docs/TEAM_PROJECT.md) for more context.
 
 ## Literature review and team communication
-The contribution summary records my reading and summary of the first two chapters of arXiv:1911.08251v2 and an internal talk on its main results. My archived technical/report/presentation files support that work. The final interactive team slideshow is credited to Mark Volin, distinct from my own supporting slides.
+I read and summarized the first two chapters of Weiler & Cesa ([arXiv:1911.08251](https://arxiv.org/abs/1911.08251)) and gave an internal talk on the main results. My reading notes, technical report, and supporting slides are preserved in `archive/source/` (separate from Mark Volin's final interactive team slideshow).
 
 ## Detailed MNIST code contribution
 | Work | Code evidence |
 |---|---|
-| Establish initial ordinary-CNN baseline | `CNN_baseline_YUZHOU.ipynb`: CNN class, training loop, upright/randomly rotated loaders, accuracy-drop summary; disclosure identifies UvA tutorial and Claude assistance |
-| Adapt a deeper baseline to the team's experiment | Both main versions: `BaselineCNN`, six convolutional blocks, selected kernel/padding/downsampling structure, Adam settings, 29×29 preprocessing |
-| Compare training augmentation and architecture jointly | First stage: ordinary and C4 CNNs trained on upright and augmented inputs, each tested on upright and randomly rotated inputs |
-| Parameterize/refactor the steerable experiment | `CNSteerableCNN(N)`, `train_steerable`, field types, group pooling, and checkpoint saving; source credits Jane's model and AI-assisted cleanup |
-| Record/visualize training dynamics | Version (2): per-epoch upright/rotated histories for all four runs, comparison bars and learning curves |
-| Investigate orientation ambiguity | Later cells retrain upright ordinary/C4 models, implement `RestrictedSteerableCNN` and `RestrictionModule(..., id=1)` before block 6, then evaluate direct 6→9/9→6 confusions |
-| Research communication | Account-linked uploads of reading notes, technical report/drafts, and presentation files |
+| Initial ordinary-CNN baseline | `CNN_baseline_YUZHOU.ipynb`: CNN class, training loop, upright/randomly rotated loaders, accuracy-drop summary (built from a UvA tutorial with Claude assistance) |
+| Deeper baseline aligned with team setup | `BaselineCNN`: six convolutional blocks, matching kernel/padding/downsampling structure, Adam settings, and 29×29 preprocessing |
+| 2×2 architecture & augmentation comparison | Ordinary and C4 CNNs trained on upright and rotation-augmented inputs, each tested on upright and randomly rotated inputs |
+| Parameterized steerable experiment | `CNSteerableCNN(N)`, `train_steerable`, field types, group pooling, and checkpoint saving (adapted from Jane's model, with AI-assisted cleanup) |
+| Training dynamics & visualization | Version (2): per-epoch upright/rotated histories for all four runs, comparison bar charts, and learning curves |
+| Orientation ambiguity (`6` vs. `9`) | Separate upright retraining of ordinary/C4 models, `RestrictedSteerableCNN` with `RestrictionModule(..., id=1)` before block 6, and direct `6→9` / `9→6` confusion counts |
+| Research communication | Reading notes, technical report/drafts, and presentation slides |
 
-Selected architecture/training choices are aligned; the models are not identical except for equivariance. For example, 24 regular C4 fields correspond to 96 scalar orientation channels, whereas the baseline uses 24 ordinary channels. Masking, pooling and trainable parameter counts also differ.
-
-The constructor supports other cyclic orders, but reviewed experiment calls use N=4. No completed C8/C12/C16 sweep is claimed merely because the class is parameterized.
+While the architecture and training settings are aligned, the two models are not strictly parameter-matched: 24 regular C4 fields correspond to 96 scalar orientation channels (vs. 24 ordinary channels in the baseline), and input masking, pooling, and total parameter counts also differ. All experiment runs use `N = 4`.
 
 ## Experimental versions
-- Initial baseline: independent architecture, normalization and five-epoch configuration.
-- Version (1): architecture/augmentation comparisons and 6/9 restriction study.
-- Version (2): extended per-epoch histories/visualizations and distinct recorded results.
-- Within version (2), the first four-way comparison and later retrained 6/9 study are separate runs; their accuracies must not be mixed into one row.
+- **Initial baseline:** standalone 5-epoch CNN with its own normalization.
+- **Version (1):** architecture/augmentation comparisons and the initial 6/9 restriction study.
+- **Version (2):** added per-epoch accuracy histories, learning-curve plots, and separately retrained 6/9 models (kept separate from the first-stage 2×2 table).
 
-Eight account-linked source commits between 18 and 25 May include moves/uploads; this is not an effort or ownership percentage.
+## AI assistance
+The initial baseline notebook notes that the starter script was generated with Claude based on a UvA tutorial and then reviewed and adapted. The main notebooks also credit Jane's steerable architecture and note Claude-assisted refactoring and debugging.
 
-## AI assistance and shared implementation
-The initial baseline explicitly discloses Claude-generated initial code based on a UvA tutorial, explanations, and contributor review. Main notebooks credit Jane's steerable architecture and disclose Claude-assisted cleanup/debugging. Original records are preserved. The experimental adaptations, comparisons, restriction implementation, interpretation and communication are the contribution presented here.
+## Original commit history
 
-## Original commit evidence
-
-| Date (UTC) | Commit | Files / evidence |
+| Date (UTC) | Commit | Files |
 |---|---|---|
 | 2026-05-25 | [new version of colab code including the accurancy per epoch](https://github.com/ajanekukler-droid/e2cnn/commit/52aee2880e1a46ec216e53df9ed5b735ba98dbd9) | `ML4PA_project_files2027_YUZHOU/ENN_baseline_adapted_and_69problem (2).ipynb` |
 | 2026-05-23 | [Add technical section draft (ENN/MNIST experiments)](https://github.com/ajanekukler-droid/e2cnn/commit/42e4d3d0aec183aa9b86aebe00a609ff8e4eed7a) | `ML4PA_project_files2027_YUZHOU/Technical_Section.pdf`; `ML4PA_project_files2027_YUZHOU/Technical_Section.pptx`; `ML4PA_project_files2027_YUZHOU/Technical_Section_Draft.pdf`; `ML4PA_project_files2027_YUZHOU/report Raw draft.pdf` |
@@ -53,8 +48,4 @@ The initial baseline explicitly discloses Claude-generated initial code based on
 | 2026-05-18 | [Rename ml_cnn_baseline.ipynb to project_files2027/CNN_baseline_YUZHOU.ipynb](https://github.com/ajanekukler-droid/e2cnn/commit/17ef3db7ebba023f224d888570c4e3f76c00043d) | `project_files2027/CNN_baseline_YUZHOU.ipynb` |
 | 2026-05-18 | [Add MNIST CNN baseline](https://github.com/ajanekukler-droid/e2cnn/commit/d73a48d5df54182fad9c1b62d439c2ce77592c66) | `ml_cnn_baseline.ipynb` |
 
-
-## Suggested application wording
-> Collaborated on an equivariant-neural-network project spanning handwritten-digit benchmarks and galaxy classification. Led the MNIST workstream, implementing ordinary/C4 CNN comparisons, learning-curve analysis, and a group-restriction study of 6/9 ambiguity. Also contributed ideas to Jane Kukler's galaxy-classification application.
-
-See [RESULTS.md](docs/RESULTS.md) for version-specific evidence and [AUDIT.md](docs/AUDIT.md) for documentation checks.
+See [RESULTS.md](docs/RESULTS.md) for the recorded experimental numbers.
